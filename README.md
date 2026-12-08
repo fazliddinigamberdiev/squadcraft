@@ -51,6 +51,7 @@ Other functions: `fn_search_clubs` (club search), `fn_create_workspace`, `fn_sty
 ## Data and limitations
 
 - **Real squads:** 82 clubs (2,382 players) from the open [transfermarkt-datasets](https://github.com/dcaribou/transfermarkt-datasets) project, snapshot **6 July 2026**.
+- **Summer 2026 transfers:** the club of players who moved after the snapshot was updated from API-Football squads (`tools/plan_moves.js`, applied with `db/seed/moves_2026_summer.sql`). Loans follow the club the player is at now. One-word names are held back for manual review. Players who left for clubs outside our 96 are not removed yet. Saved squads are copies, so they keep the club they were created with.
 - **Free agents:** 154 players. 138 verified from transfertracker.ai (22 Oct 2026). 16 were reported as unattached in news (2-4 Sep 2026) and are labelled "verify" in the UI.
 - **Simulated data:** the 14 newly promoted clubs have **simulated** squads (328 made-up players generated inside the database, same result every time). They are marked "sim" in the UI.
 - **Estimates:** ratings, potential, playstyle attributes and wages are SquadCraft model estimates, not official figures. Contract end is a year only, so "expiring" means 2027 or earlier; a missing year is treated as 2027.
