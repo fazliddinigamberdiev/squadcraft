@@ -8,3 +8,8 @@ squads.json
 teams_by_country.json
 squad_test.json
 .DS_Store
+transfers_out.json
+departures.json
+departures_report.txt
+moves.sql
+moves_report.txt
