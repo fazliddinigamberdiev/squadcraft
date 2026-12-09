@@ -228,7 +228,8 @@ create or replace view v_club_profile with (security_invoker = true) as
               then least(250::numeric, greatest(5::numeric, round(coalesce(a.total_value, 0) * 0.2 / 5) * 5))
               else greatest(5::numeric, round((c.strength - 64) * 6 * l.value_multiplier / 5) * 5) end as budget_m,
          coalesce(a.squad_size, 0) as squad_size,
-         c.logo_url
+         c.logo_url,
+         exists (select 1 from players p where p.club_id = c.id and p.source_id = 5) as api_squad
   from clubs c join leagues l on l.code = c.league_code left join agg a on a.club_id = c.id;
 
 -- ===================== privileges (new Supabase projects give anon/authenticated nothing by default) =====================

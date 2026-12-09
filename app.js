@@ -184,7 +184,7 @@ let sugg = [], sel = -1, chosen = null, searchSeq = 0, chipLg = "ALL";
 function renderSuggest() {
   const box = $("#suggest");
   if (!sugg.length) { box.classList.add("hidden"); return; }
-  box.innerHTML = sugg.map((c, i) => `<button type="button" role="option" aria-selected="${i === sel}" data-i="${i}">${crest(c)}<span>${esc(c.name)}${c.is_real ? "" : ` <span class="meta">· promoted, simulated squad</span>`}</span>${lgTag(c.lg)}</button>`).join("");
+  box.innerHTML = sugg.map((c, i) => `<button type="button" role="option" aria-selected="${i === sel}" data-i="${i}">${crest(c)}<span>${esc(c.name)}${c.is_real ? (c.api_squad ? ` <span class="meta">· promoted, API-Football squad</span>` : "") : ` <span class="meta">· promoted, simulated squad</span>`}</span>${lgTag(c.lg)}</button>`).join("");
   box.classList.remove("hidden");
   box.querySelectorAll("button").forEach(b => b.onmousedown = e => { e.preventDefault(); choose(sugg[+b.dataset.i]); });
 }
@@ -213,7 +213,7 @@ function renderChips() {
 }
 function renderGrid() {
   const list = S.clubs.filter(c => chipLg === "ALL" || c.lg === chipLg).sort((a, b) => a.name.localeCompare(b.name));
-  $("#clubGrid").innerHTML = list.map(c => `<button class="club-btn" data-id="${esc(c.id)}" title="${esc(c.name)} · ${esc(c.league_name)}${c.is_real ? "" : " · simulated squad"}">${crest(c)}<span>${esc(c.name)}${c.is_real ? "" : "<sup class='meta'> sim</sup>"}</span></button>`).join("");
+  $("#clubGrid").innerHTML = list.map(c => `<button class="club-btn" data-id="${esc(c.id)}" title="${esc(c.name)} · ${esc(c.league_name)}${c.is_real ? (c.api_squad ? " · promoted, API-Football squad" : "") : " · simulated squad"}">${crest(c)}<span>${esc(c.name)}${c.is_real ? (c.api_squad ? "<sup class='meta'> new</sup>" : "") : "<sup class='meta'> sim</sup>"}</span></button>`).join("");
   $("#clubGrid").querySelectorAll(".club-btn").forEach(b => b.onclick = () => openClub(S.clubs.find(c => c.id === b.dataset.id)));
 }
 
@@ -284,9 +284,11 @@ function flagsHtml(p) {
 }
 function renderAudit() {
   const ov = S.ov, k = ov.kpis, club = ov.club;
-  $("#srcPill").textContent = club ? (club.is_real ? "Live database · Transfermarkt values 6 Jul 2026" : "Live database · simulated squad") : "Live database · your own squad";
+  $("#srcPill").textContent = club ? (club.is_real ? (club.api_squad ? "Live database · API-Football squad, estimated values" : "Live database · Transfermarkt values 6 Jul 2026") : "Live database · simulated squad") : "Live database · your own squad";
   $("#dataNote").innerHTML = !club
     ? `<div class="alert info"><p>🛠️ <b>Your own squad.</b> Add players with “＋ Add player” or sign them from the Recruitment and Emergency tabs. Everything you change is saved in the database.</p></div>`
+    : club.api_squad
+      ? `<div class="alert info"><p>🆕 <b>${esc(club.name)} were promoted.</b> Names, ages and position groups come from API-Football squads (Dec 2026). The exact position, nationality, contract, market value, rating and wage are SquadCraft estimates, so treat values as approximate. This is your own editable copy.</p></div>`
     : club.is_real
       ? `<div class="alert info"><p>📊 <b>Real squad copy:</b> ${plural(k.squad_size, "player")} with Transfermarkt market values as of <b>6 July 2026</b>. This is your own editable copy: injuries and changes do not affect other users. Ratings, style attributes and wages are SquadCraft estimates. Click a name for player details and the Transfermarkt link.</p></div>`
       : `<div class="alert"><p>⚠️ <b>${esc(club.name)} were promoted from the second tier.</b> The dataset only covers top-flight squads, so this squad is <b>simulated</b> (made-up players generated inside the database). Recruitment targets and buyers still come from real top-flight players.</p></div>`;
@@ -700,8 +702,8 @@ async function boot() {
     leagues.forEach(l => S.leagues[l.code] = l);
     S.positions = positions; S.clubs = clubs;
     styles.forEach(s => S.styles[s.name] = s);
-    const players = clubs.reduce((a, c) => a + c.squad_size, 0), sim = clubs.filter(c => !c.is_real).length;
-    $("#welcomeNote").textContent = `Database: all ${clubs.length} clubs of the 2026/27 Premier League, Serie A, LaLiga, Bundesliga and Ligue 1, with ${players.toLocaleString("en")} players. The ${sim} promoted clubs, marked “sim”, have simulated squads. Everything is loaded live from the database.`;
+    const players = clubs.reduce((a, c) => a + c.squad_size, 0), sim = clubs.filter(c => !c.is_real).length, apiN = clubs.filter(c => c.api_squad).length;
+    $("#welcomeNote").textContent = `Database: all ${clubs.length} clubs of the 2026/27 Premier League, Serie A, LaLiga, Bundesliga and Ligue 1, with ${players.toLocaleString("en")} players. The ${apiN} promoted clubs have real squads from API-Football with estimated values${sim ? `, and ${sim} have simulated squads` : ""}. Everything is loaded live from the database.`;
     renderChips(); renderGrid();
     await loadMyWorkspaces();
   } catch (e) {

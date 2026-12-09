@@ -13,3 +13,6 @@ departures.json
 departures_report.txt
 moves.sql
 moves_report.txt
+/promoted.sql
+/promoted_*.sql
+/promoted_report*.txt
