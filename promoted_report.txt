@@ -1,0 +1,17 @@
+BL-S04 Schalke 04 <- API "squads.json (cached)": 28 players, below target depth: W 3/4
+BL-SCP SC Paderborn <- API "squads.json (cached)": 28 players, below target depth: FB 2/4
+BL-SVE SV Elversberg <- API "squads.json (cached)": 25 players, below target depth: FB 3/4, CM 2/3
+L1-ETA Troyes <- API "squads.json (cached)": 28 players
+L1-LEM Le Mans <- API "squads.json (cached)": 31 players
+LL-DEP Deportivo La Coruña <- API "squads.json (cached)": 35 players
+LL-MAL Málaga <- API "squads.json (cached)": 32 players, skipped 1 (J. Fernandez: duplicate of Juan Fernandez)
+LL-RAC Racing Santander <- API "squads.json (cached)": 33 players
+PL-COV Coventry City <- API "squads.json (cached)": 27 players
+PL-HUL Hull City <- API "squads.json (cached)": 33 players
+PL-IPS Ipswich Town <- API "squads.json (cached)": 29 players, below target depth: FB 2/4
+SA-FRO Frosinone <- API "squads.json (cached)": 29 players
+SA-MON Monza <- API "squads.json (cached)": 33 players
+SA-VEN Venezia <- API "squads.json (cached)": 33 players, below target depth: W 3/4, ST 2/3
+
+Held back:
+none
