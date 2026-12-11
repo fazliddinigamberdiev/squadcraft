@@ -38,6 +38,10 @@ Run in this order (SQL editor, or `psql`):
 
 Each club has a `logo_url` in the database (`logos/<club id>.png`). The page shows that image and falls back to a colored code badge when the file is missing. The files are downloaded once with `tools/fetch_logos_apifootball.js` (needs a free API-Football key in the `APIFOOTBALL_KEY` environment variable, never committed) or `tools/fetch_logos.js` (Wikidata). Crests are trademarks of their clubs and are used here only for a non-commercial course project.
 
+## Player photos
+
+Player photos are static files in `players/<tm_id>.png` (for the promoted clubs the file is `players/-<API-Football id>.png`). The page shows the photo when the file exists and the player's initials when it does not, so a missing photo never breaks a screen. Photos come from API-Football and are matched to our players by `tools/match_photos.js`, `tools/find_more_photos.js` (surname search, one request per player, only unambiguous matches are saved) and `tools/fetch_promoted_photos.js` (the 14 promoted clubs, no key needed). Search scripts read the key from the `APIFOOTBALL_KEY` environment variable; it is never committed. Not every player has a photo yet; photos are not stored in the database.
+
 ## Features and the rules behind them
 
 | Tab | What it does | SQL function |
