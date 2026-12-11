@@ -40,7 +40,7 @@ Each club has a `logo_url` in the database (`logos/<club id>.png`). The page sho
 
 ## Player photos
 
-Player photos are static files in `players/<tm_id>.png` (for the promoted clubs the file is `players/-<API-Football id>.png`). The page shows the photo when the file exists and the player's initials when it does not, so a missing photo never breaks a screen. Photos come from API-Football and are matched to our players by `tools/match_photos.js`, `tools/find_more_photos.js` (surname search, one request per player, only unambiguous matches are saved) and `tools/fetch_promoted_photos.js` (the 14 promoted clubs, no key needed). Search scripts read the key from the `APIFOOTBALL_KEY` environment variable; it is never committed. Not every player has a photo yet; photos are not stored in the database.
+Player photos are static files in `players/<tm_id>.png` (for the promoted clubs the file is `players/-<API-Football id>.png`). The page shows the photo when the file exists and the player's initials when it does not, so a missing photo never breaks a screen. Photos come from API-Football and are matched to our players by `tools/match_photos.js`, `tools/find_more_photos.js` (surname search, one request per player, only unambiguous matches are saved) and `tools/fetch_promoted_photos.js` (the 14 promoted clubs, no key needed). Search scripts read the key from the `APIFOOTBALL_KEY` environment variable; it is never committed. Photos are not stored in the database.
 
 ## Features and the rules behind them
 
