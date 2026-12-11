@@ -68,5 +68,7 @@ function reply(url, method, body) {
   d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape" }));
   ok(d.querySelector("#pp").hidden, "player panel closes with Escape");
   ok(d.querySelectorAll("#roster .av").length > 0, "roster rows show a player avatar");
+  d.querySelector("#appLogo").click(); await wait(100);
+  ok(!d.querySelector("#welcome").classList.contains("hidden") && d.querySelector("#app").classList.contains("hidden"), "logo click returns to the club page");
   ok(calls.every(c => !/data\.js/.test(c)), "no data.js use");
 })();

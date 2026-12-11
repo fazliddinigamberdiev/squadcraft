@@ -601,6 +601,9 @@ function wire() {
     $("#clubInput").value = ""; chosen = null; $("#goBtn").disabled = true; window.scrollTo(0, 0);
     await loadMyWorkspaces();
   };
+  /* clicking the SquadCraft logo goes back to the club page, same as "My squads" */
+  $("#appLogo").onclick = () => $("#switchClub").click();
+  $("#appLogo").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("#switchClub").click(); } };
   $("#renameWs").onclick = async () => {
     const name = window.prompt("Rename this squad", wsRow().name);
     if (!name || !name.trim()) return;

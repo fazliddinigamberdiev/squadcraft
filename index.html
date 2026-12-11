@@ -58,6 +58,8 @@
   header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0f1a16,#0b1210)}
   .top{display:flex;align-items:center;gap:12px;padding:16px 0;flex-wrap:wrap}
   .logo{display:flex;align-items:center;gap:10px}
+  #appLogo{cursor:pointer}
+  #appLogo:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
   .logo-mark{width:36px;height:36px;border-radius:10px;background:var(--accent);display:grid;place-items:center;color:#04210f;font-weight:700;font-family:"Space Grotesk"}
   .logo h1{font-size:20px}
   .logo small{display:block;color:var(--muted);font-size:12px}
@@ -260,7 +262,7 @@
 <header>
   <div class="wrap">
     <div class="top">
-      <div class="logo">
+      <div class="logo" id="appLogo" role="button" tabindex="0" title="Back to the club page">
         <div class="logo-mark">SC</div>
         <div><h1>SquadCraft</h1><small>TransferMind</small></div>
       </div>
